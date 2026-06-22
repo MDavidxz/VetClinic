@@ -9,7 +9,7 @@ use App\Http\Controllers\CitaController;
 Route::get('/', function () { return view('welcome'); });
 Route::post('/login', [AuthController::class, 'login']);
 
-// Ruta actualizada para el dashboard con el controlador
+// Ruta para el dashboard
 Route::get('/dashboard', [CitaController::class, 'index']);
 
 Route::post('/clientes', [ClienteController::class, 'store']);
