@@ -2,24 +2,39 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        
+        \App\Models\Cita::truncate();
+        \App\Models\Mascota::truncate();
+        \App\Models\Cliente::truncate();
+        
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $cliente = \App\Models\Cliente::create([
+            'nombre_completo' => 'Juan Pérez',
+            'telefono' => '77712345',
+            'email' => 'juan.perez@email.com'
+        ]);
+
+        $mascota = \App\Models\Mascota::create([
+            'cliente_id' => $cliente->id,
+            'nombre' => 'Max',
+            'especie' => 'Perro',
+            'raza' => 'Golden Retriever'
+        ]);
+
+        \App\Models\Cita::create([
+            'mascota_id' => $mascota->id,
+            'fecha' => now()->toDateString(),
+            'hora' => '09:00:00',
+            'motivo' => 'Vacunación anual'
         ]);
     }
 }
